@@ -7,11 +7,29 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+  height: 100vh;
+  text-align: center;
+}
+h1{
+  font-size: 40px;
+  margin-bottom: 40px;
+  color: #383838; 
+  font-weight: bold;
+}
+#timer {
+  font-size: 20px;
+  margin-bottom: 20px;
+  color: #222;
+  font-weight: bold;
 }
 #gameBoard {
+  width: 440px;
   display: grid;
   grid-template-columns: repeat(4, 100px);
   gap: 10px;
+  margin-bottom: 20px;
+  justify-content: baseline;
 }
 
 #replayBtn {
@@ -25,9 +43,6 @@
 }
 body {
   font-family: sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   height: 100vh;
   background: linear-gradient(to bottom right, #6c757d 0%,   #F0EE7D 55%,  #6c757d 100%);
 }
@@ -65,7 +80,7 @@ body {
   border-radius: 6px;
 }
 .card .front {
-  background: #444;
+  background: #696969;
 }
 .card .back {
   background: #0f0;

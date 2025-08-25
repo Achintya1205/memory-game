@@ -1,4 +1,21 @@
 
+let timer; 
+let time = 0;
+
+function startTimer() {
+  clearInterval(timer);
+  time = 0;
+  document.getElementById('timer').textContent = `Time: ${time}s`;
+  timer = setInterval(() => {
+    time++;
+    document.getElementById('timer').textContent = `Time: ${time}s`;
+  }, 1000);
+}
+
+function stopTimer() {
+  clearInterval(timer);
+}
+
 const emojis = ['🐱','🐱','🐶','🐶','🦊','🦊','🐸','🐸','🐵','🐵','🐼','🐼','🐷','🐷','🐯','🐯'];
 const gameBoard = document.getElementById('gameBoard');
 let flippedCards = [];
@@ -8,6 +25,8 @@ function currGame(){
   gameBoard.innerHTML = '';
   flippedCards = [];
   lockBoard = false;
+
+  startTimer();
 // Shuffle
 const shuffled = emojis.sort(() => 0.5 - Math.random());
 
@@ -35,6 +54,9 @@ shuffled.forEach(symbol => {
       if (firstSymbol === secondSymbol) {
         flippedCards = [];
         lockBoard = false;
+        if (document.querySelectorAll('.card.flipped').length === emojis.length) {
+            stopTimer(); 
+        }
       } else {
         setTimeout(() => {
           first.classList.remove('flipped');
