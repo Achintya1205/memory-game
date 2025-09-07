@@ -1,19 +1,26 @@
 
 let timer; 
+let timeBtn;
 let time = 0;
+let running = false;
 
 function startTimer() {
   clearInterval(timer);
+  timeBtn.textContent = "Stop";
   time = 0;
+  running = true;
   document.getElementById('timer').textContent = `Time: ${time}s`;
   timer = setInterval(() => {
     time++;
     document.getElementById('timer').textContent = `Time: ${time}s`;
   }, 1000);
+
 }
 
 function stopTimer() {
   clearInterval(timer);
+  running = false;
+  timeBtn.textContent = "Start";
 }
 
 const emojis = ['🐱','🐱','🐶','🐶','🦊','🦊','🐸','🐸','🐵','🐵','🐼','🐼','🐷','🐷','🐯','🐯'];
@@ -26,7 +33,6 @@ function currGame(){
   flippedCards = [];
   lockBoard = false;
 
-  startTimer();
 // Shuffle
 const shuffled = emojis.sort(() => 0.5 - Math.random());
 
@@ -69,6 +75,19 @@ shuffled.forEach(symbol => {
   });
 });
 }
-document.getElementById("replayBtn").addEventListener('click', currGame);
+window.onload = () => {                    
+  document.getElementById("replayBtn").addEventListener('click', currGame);
+
+  timeBtn = document.getElementById("timerBtn");
+  timeBtn.addEventListener("click", () => {
+    if (!running) {
+      startTimer();
+    } else {
+      stopTimer();
+    }
+  });
+
+  currGame(); 
+};
 
 currGame();

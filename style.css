@@ -17,11 +17,28 @@ h1{
   color: #383838; 
   font-weight: bold;
 }
+#time{
+  display: flex;
+  gap: 10px;
+  text-align: center;
+  justify-content: center;
+}
 #timer {
+  margin-top: 10px;
   font-size: 20px;
   margin-bottom: 20px;
   color: #222;
   font-weight: bold;
+}
+#timerBtn{
+  
+  margin-bottom: 20px;
+  font-size: 16px;
+  padding: 10px 20px;
+  background-color: #76B8DE;
+  border: 3px solid rgb(10, 21, 241);
+  cursor: pointer;
+  box-sizing: border-box
 }
 #gameBoard {
   width: 440px;
