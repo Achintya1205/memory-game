@@ -21,6 +21,9 @@ function stopTimer() {
   clearInterval(timer);
   running = false;
   timeBtn.textContent = "Start";
+
+  time = 0;
+  document.getElementById('timer').textContent = `Time: 0s`;
 }
 
 const emojis = ['🐱','🐱','🐶','🐶','🦊','🦊','🐸','🐸','🐵','🐵','🐼','🐼','🐷','🐷','🐯','🐯'];
@@ -76,7 +79,15 @@ shuffled.forEach(symbol => {
 });
 }
 window.onload = () => {                    
-  document.getElementById("replayBtn").addEventListener('click', currGame);
+  document.getElementById("replayBtn").addEventListener('click', () => {
+    stopTimer();
+    document.getElementById('timer').textContent = `Time: 0s`;
+    currGame();
+
+    document.getElementById('timer').textContent = `Time: 0s`;
+  timeBtn.textContent = "Start";  
+  running = false;  
+  });
 
   timeBtn = document.getElementById("timerBtn");
   timeBtn.addEventListener("click", () => {
@@ -87,7 +98,5 @@ window.onload = () => {
     }
   });
 
-  currGame(); 
+ currGame();
 };
-
-currGame();
