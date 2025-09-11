@@ -3,6 +3,8 @@ let timer;
 let timeBtn;
 let time = 0;
 let running = false;
+let currentMode = "easy";
+
 
 function startTimer() {
   clearInterval(timer);
@@ -26,57 +28,81 @@ function stopTimer() {
   document.getElementById('timer').textContent = `Time: 0s`;
 }
 
-const emojis = ['🐱','🐱','🐶','🐶','🦊','🦊','🐸','🐸','🐵','🐵','🐼','🐼','🐷','🐷','🐯','🐯'];
+const emojiSets = {
+  easy: [
+    '🐱','🐱','🐶','🐶','🦊','🦊','🐸','🐸',
+    '🐵','🐵','🐼','🐼','🐷','🐷','🐯','🐯'
+  ],
+  medium: [
+    '🐱','🐱','🐶','🐶','🦊','🦊','🐸','🐸','🐵','🐵','🐼','🐼',
+    '🐷','🐷','🐯','🐯','🐰','🐰','🐮','🐮','🐔','🐔','🦁','🦁',
+    '🐨','🐨','🐙','🐙','🦄','🦄','🐢','🐢','🐍','🐍','🐧','🐧'
+  ],
+  hard: [
+    '🐱','🐱','🐶','🐶','🦊','🦊','🐸','🐸','🐵','🐵','🐼','🐼',
+    '🐷','🐷','🐯','🐯','🐰','🐰','🐮','🐮','🐔','🐔','🦁','🦁',
+    '🐨','🐨','🐙','🐙','🦄','🦄','🐢','🐢','🐍','🐍','🐧','🐧',
+    '🐴','🐴','🐝','🐝','🦉','🦉','🦖','🦖','🐊','🐊','🦓','🦓',
+    '🦒','🦒','🦘','🦘','🦔','🦔','🦕','🦕','🦚','🦚','🦜','🦜',
+    '🦩','🦩','🦢','🦢'
+  ]
+};
 const gameBoard = document.getElementById('gameBoard');
 let flippedCards = [];
 let lockBoard = false;
 
-function currGame(){
+function currGame(mode = currentMode){
+  currentMode = mode;
   gameBoard.innerHTML = '';
   flippedCards = [];
   lockBoard = false;
+  gameBoard.classList.remove("easy","medium","hard");
+  gameBoard.classList.add(mode);
 
-// Shuffle
-const shuffled = emojis.sort(() => 0.5 - Math.random());
+  stopTimer(); 
 
-// Create Cards
-shuffled.forEach(symbol => {
-  const card = document.createElement('div');
-  card.classList.add('card');
-  card.innerHTML = `
-    <div class="front"></div>
-    <div class="back">${symbol}</div>
-  `;
-  gameBoard.appendChild(card);
+  const emojis = [...emojiSets[mode]];
+  // Shuffle
+  const shuffled = emojis.sort(() => 0.5 - Math.random());
 
-  card.addEventListener('click', () => {
-    if (lockBoard || card.classList.contains('flipped')) return;
-    card.classList.add('flipped');
-    flippedCards.push(card);
+  // Create Cards
+  shuffled.forEach(symbol => {
+    const card = document.createElement('div');
+    card.classList.add('card',mode);
+    card.innerHTML = `
+      <div class="front"></div>
+      <div class="back">${symbol}</div>
+    `;
+    gameBoard.appendChild(card);
 
-    if (flippedCards.length === 2) {
-      lockBoard = true;
-      const [first, second] = flippedCards;
-      const firstSymbol = first.querySelector('.back').textContent;
-      const secondSymbol = second.querySelector('.back').textContent;
+    card.addEventListener('click', () => {
+      if (lockBoard || card.classList.contains('flipped')) return;
+      card.classList.add('flipped');
+      flippedCards.push(card);
 
-      if (firstSymbol === secondSymbol) {
-        flippedCards = [];
-        lockBoard = false;
-        if (document.querySelectorAll('.card.flipped').length === emojis.length) {
-            stopTimer(); 
-        }
-      } else {
-        setTimeout(() => {
-          first.classList.remove('flipped');
-          second.classList.remove('flipped');
+      if (flippedCards.length === 2) {
+        lockBoard = true;
+        const [first, second] = flippedCards;
+        const firstSymbol = first.querySelector('.back').textContent;
+        const secondSymbol = second.querySelector('.back').textContent;
+
+        if (firstSymbol === secondSymbol){
           flippedCards = [];
           lockBoard = false;
-        }, 1000);
+          if (document.querySelectorAll('.card.flipped').length === emojis.length) {
+            stopTimer(); 
+          }
+        }else{
+          setTimeout(() => {
+            first.classList.remove('flipped');
+            second.classList.remove('flipped');
+            flippedCards = [];
+            lockBoard = false;
+          }, 1000);
+        }
       }
-    }
+    });
   });
-});
 }
 window.onload = () => {                    
   document.getElementById("replayBtn").addEventListener('click', () => {
@@ -91,9 +117,9 @@ window.onload = () => {
 
   timeBtn = document.getElementById("timerBtn");
   timeBtn.addEventListener("click", () => {
-    if (!running) {
+    if(!running){
       startTimer();
-    } else {
+    }else{
       stopTimer();
     }
   });

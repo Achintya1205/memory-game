@@ -14,16 +14,24 @@
 </head>
 <body>
     <div class="container">
-        <h1 id = "heading"> Memory Game </h1>
-        <div id = "time">
-            <h2 id="timer">Time: 0s</h2>
-            <button id = "timerBtn"> Start</button>
+        <div class= "subcontainer">
+            <h1 id = "heading"> Memory Game </h1>
+            <div id = "time">
+                <h2 id="timer">Time: 0s</h2>
+                <button id = "timerBtn"> Start</button>
+                <button id="replayBtn">Replay</button>
+            </div>
+        
+            <div class="game-board" id="gameBoard"></div>
+            
+        </div> 
+            <div class =" mode-buttons">
+                <button onclick="currGame('easy')" id ="EasyBtn">Easy</button>
+                <button onclick="currGame('medium')" id = "MediumBtn">Medium</button>
+                <button onclick="currGame('hard')" id= "HardBtn">Hard</button>
+            </div>
+
         </div>
-        
-        <div class="game-board" id="gameBoard"></div>
-        <button id="replayBtn">Replay</button> 
-        
-    </div>
     <script src="script.js"></script>
 </body>
 </html>
